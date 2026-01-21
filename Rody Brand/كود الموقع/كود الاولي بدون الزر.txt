@@ -1,0 +1,78 @@
+from flask import Flask
+
+app = Flask(__name__, static_folder='BACKGROUND')
+
+# قائمة الأقسام (تقدر تضيف "الملابس" هنا بنفس الطريقة)
+categories = [
+    {"name": "العطور", "img": "/BACKGROUND/perfume_bg.jpg", "desc": "عالم من الروائح الساحرة"},
+    {"name": "المجوهرات والإكسسوارات", "img": "/BACKGROUND/jewelry_bg.jpg", "desc": "تألقي بلمسة ملكية"},
+    {"name": "العناية الشخصية", "img": "/BACKGROUND/care_bg.jpg", "desc": "اهتمام يستحقه جمالك"},
+    {"name": "الملابس", "img": "/BACKGROUND/clothes_bg.jpg", "desc": "أحدث صيحات الموضة"}
+]
+
+@app.route('/')
+def home():
+    sections_html = ""
+    for cat in categories:
+        sections_html += f'''
+        <div style="position: relative; margin: 9px auto; max-width: 750px; height: 180px; border-radius: 40px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); border: 1px solid #000000;">
+            <img src="{cat['img']}" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.70);">
+            
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255, 255, 255, 0.2);">
+                <h2 style="color: #000000; font-size: 28px; margin: 0; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">قسم {cat['name']}</h2>
+                <p style="color: #0B3C5D; font-size: 20px; margin: 5px 0 15px 0;">{cat['desc']}</p>
+                <button style="background: #5d4037; color: white; border: none; padding: 8px 25px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.3s;">عرض المزيد من المنتجات ←</button>
+            </div>
+        </div>
+        '''
+
+    return f'''
+    <html>
+        <head><title>Rody Brand</title></head>
+        <body style="background-color: #f5eee6; margin: 0; font-family: 'Segoe UI', sans-serif; direction: rtl;">
+            <header style="background: white; padding: 25px; text-align: center; border-bottom: 2px solid #d4c4b5;">
+                <h1 style="color: #5d4037; margin: 0; letter-spacing: 2px; font-size: 32px;">RODY BRAND</h1>
+                <p style="color: #a1887f; font-size: 14px; margin-top: 5px;">جمالك يكتمل مع رودي براند</p>
+            </header>
+            
+            <div style="padding: 20px 10px;">
+                {sections_html}
+            </div>
+            
+   <footer style="background: #5d4037; color: white; padding: 40px 5%; margin-top: 50px; position: relative;">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        
+        <div style="flex: 1; text-align: right; order: 1; min-width: 150px;">
+            <a href="https://chat.whatsapp.com/B5NH3W6A1ZiINUVnZ6AojN" 
+               style="background: #25D366; color: white; text-decoration: none; padding: 12px 20px; border-radius: 25px; font-size: 14px; font-weight: bold; display: inline-block;">
+               انضم لجروب الواتساب 💬
+            </a>
+        </div>
+
+        <div style="flex: 1; text-align: center; order: 2; min-width: 150px;">
+            <p style="margin: 0; font-size: 18px; font-weight: bold;">تواصل معنا</p>
+            <p style="margin: 5px 0; font-size: 16px; letter-spacing: 1px;">
+                <a href="tel:+201220401559" style="color: white; text-decoration: none;">1559 2040 12 20+ 📞</a>
+            </p>
+        </div>
+
+        <div style="flex: 1; text-align: left; order: 3; min-width: 150px;">
+            <p style="margin: 0; font-size: 14px; font-weight: bold; color: #d4c4b5; line-height: 1.5;">
+                🚚 التوصيل داخل إسكندرية <br> ورشيد فقط
+            </p>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+        <p style="font-size: 12px; opacity: 0.7; margin: 0;">تصميم بكل حب بواسطة DEY 🦅</p>
+    </div>
+
+</footer>
+        </body>
+    </html>
+    '''
+
+if __name__ == '__main__':
+    app.run(debug=True)
